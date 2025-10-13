@@ -5,14 +5,7 @@ public abstract class Health : MonoBehaviour
 {
     [SerializeField] protected int health;
 
-    public virtual void GetDamage(int damage)
-    {
-        health -= damage;
-        if (health <= 0)
-        {
-            Die();
-        }
-    }
+    public abstract void GetDamage(int damage);
 
     protected abstract void Die();
 }
