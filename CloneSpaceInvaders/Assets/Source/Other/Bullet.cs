@@ -5,16 +5,13 @@ public class Bullet : MonoBehaviour
 {
     [SerializeField] private float speed = 1;
     [SerializeField] private int damage = 1;
+
     private float direction;
     private Rigidbody2D rb;
 
-    private void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-    }
-
     public void InitializeBullet(bool isPlayer)
     {
+        rb = GetComponent<Rigidbody2D>();
         if (isPlayer) 
             direction = 1;
         else 

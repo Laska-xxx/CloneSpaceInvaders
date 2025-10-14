@@ -6,21 +6,19 @@ public class InputController : MonoBehaviour
 {
     public UnityEvent ShootEvent = new();
     public UnityEvent RestartEvent = new();
-    private float move;
-    public float GetMove { get { return move; } }
-    private bool shoot;
+    private float _move;
+    public float GetMove { get { return _move; } }
 
     public void OnMove(InputValue value)
     {
-        move = value.Get<float>();
+        _move = value.Get<float>();
     }
 
-    public void OnShoot(InputValue value)
+    public void OnShoot()
     {
-        shoot = value.isPressed;
         ShootEvent?.Invoke();
     }
-    public void OnRestart(InputValue value)
+    public void OnRestart()
     {
         RestartEvent?.Invoke();
     }

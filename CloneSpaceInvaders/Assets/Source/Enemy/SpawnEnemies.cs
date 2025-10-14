@@ -10,7 +10,7 @@ public class SpawnEnemies : MonoBehaviour
     private EnemiesShootController _shootController;
     private ListEnemy _listEnemy;
     private ScoreManager _scoreManager;
-    private int curEnemyPrefubNum;
+    private int _curEnemyPrefubNum;
 
     public void Initialize(EnemiesShootController enemiesShootController, ListEnemy listEnemy, ScoreManager scoreManager)
     {
@@ -22,19 +22,19 @@ public class SpawnEnemies : MonoBehaviour
 
     private void Spawn()
     {
-        curEnemyPrefubNum = 0;
+        _curEnemyPrefubNum = 0;
         for (int i = 0; i < width; i++)
         {
             for (int j = 0; j < height; j++)
             {
                 Vector2 pos = new Vector2(transform.position.x + (j * distance), transform.position.y - (i * distance));
-                var curEnemy = Instantiate(enemyPrefabs[curEnemyPrefubNum], pos, Quaternion.identity, transform);
+                var curEnemy = Instantiate(enemyPrefabs[_curEnemyPrefubNum], pos, Quaternion.identity, transform);
                 curEnemy.GetComponent<EnemyHealth>().Initialize(_shootController, _listEnemy, _scoreManager);
                 _listEnemy.AddEnemy(curEnemy);
             }
-            curEnemyPrefubNum++;
-            if (curEnemyPrefubNum >= enemyPrefabs.Count)
-                curEnemyPrefubNum = 0;
+            _curEnemyPrefubNum++;
+            if (_curEnemyPrefubNum >= enemyPrefabs.Count)
+                _curEnemyPrefubNum = 0;
         }
     }
 }

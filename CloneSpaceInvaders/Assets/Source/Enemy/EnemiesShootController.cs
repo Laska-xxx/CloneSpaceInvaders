@@ -35,7 +35,7 @@ public class EnemiesShootController : MonoBehaviour
         }
     }
     
-    public IEnumerator ShootEnemies()
+    private IEnumerator ShootEnemies()
     {
         while (true)
         {
