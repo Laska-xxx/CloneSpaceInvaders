@@ -2,13 +2,17 @@ using UnityEngine;
 
 public class ScoreManager : MonoBehaviour
 {
-    [SerializeField] private int rewardForEnemy;
-    [SerializeField] private GameUi gameUi;
     private int score;
-    public int Score {  get { return score; } }
-    public void AddScore()
+    public int Score { get { return score; } }
+    private GameUi _gameUi;
+
+    public void Initialize(GameUi gameUi)
     {
-        score += rewardForEnemy;
-        gameUi.DrowScore(score);
+        _gameUi = gameUi;
+    }
+    public void AddScore(int reward)
+    {
+        score += reward;
+        _gameUi.DrowScore(score);
     }
 }

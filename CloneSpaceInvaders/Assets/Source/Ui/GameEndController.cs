@@ -4,27 +4,35 @@ using UnityEngine.SceneManagement;
 
 public class GameEndController : MonoBehaviour
 {
-    [SerializeField] private InputController input;
     [SerializeField] private GameObject winPanel;
-    [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private TextMeshProUGUI winScoreText;
     [SerializeField] private GameObject losePanel;
-    [SerializeField] private ScoreManager scoreManager;
+    [SerializeField] private TextMeshProUGUI loseScoreText;
 
-    private void Awake()
+    private InputController _input;
+    private ScoreManager _scoreManager;
+
+    public void Initialize(InputController inputController, ScoreManager scoreManager)
     {
-        input.RestartEvent.AddListener(Restart);
+        _input = inputController;
+        _scoreManager = scoreManager;
+        _input.RestartEvent.AddListener(Restart);
     }
+
     public void Win()
     {
         winPanel.SetActive(true);
-        scoreText.text = scoreManager.Score.ToString();
+        winScoreText.text = _scoreManager.Score.ToString();
         Time.timeScale = 0f;
     }
+
     public void Lose()
     {
         losePanel.SetActive(true);
+        loseScoreText.text = _scoreManager.Score.ToString();
         Time.timeScale = 0f;
     }
+
     public void Restart()
     {
         Time.timeScale = 1.0f;

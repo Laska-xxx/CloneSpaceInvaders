@@ -8,7 +8,7 @@ public class EnemiesMovement : MonoBehaviour
     [SerializeField] private float timeForMove;
     [SerializeField] private float offsetY;
 
-    private void Awake()
+    public void Initialize()
     {
         MoveX();
         StartCoroutine(MoveY());
@@ -24,7 +24,7 @@ public class EnemiesMovement : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(timeForMove);
-            transform.position = new Vector3(transform.position.x, transform.position.y - offsetY, transform.position.z);
+            transform.position = new Vector2(transform.position.x, transform.position.y - offsetY);
         }
     }
 }

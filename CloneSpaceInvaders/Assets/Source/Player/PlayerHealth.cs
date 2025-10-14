@@ -1,10 +1,15 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayerHealth : Health
 {
-    [SerializeField] private GameUi gameUi;
-    [SerializeField] private GameEndController gameEndController;
+    private GameUi _gameUi;
+    private GameEndController _gameEndController;
+
+    public void Initialize(GameUi gameUi, GameEndController gameEndController)
+    {
+        _gameUi = gameUi;
+        _gameEndController = gameEndController;
+    }
 
     public override void GetDamage(int damage)
     {
@@ -13,11 +18,11 @@ public class PlayerHealth : Health
         {
             Die();
         }
-        gameUi.DrowGetDamage(health);
+        _gameUi.DrowGetDamage(health);
     }
 
     protected override void Die()
     {
-        gameEndController.Lose();
+        _gameEndController.Lose();
     }
 }

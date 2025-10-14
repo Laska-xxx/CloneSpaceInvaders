@@ -1,19 +1,34 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerShoot : MonoBehaviour
 {
-    [SerializeField] private InputController input;
+    [SerializeField] private float cooldown = 0.3f;
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform bulletSpawnPos;
 
-    private void Awake()
+    private InputController _input;
+    private bool _isCooldown = false;
+
+    public void Initialize(InputController input)
     {
-        input.ShootEvent.AddListener(Shoot);
+        this._input = input;
+        _input.ShootEvent.AddListener(Shoot);
     }
 
     private void Shoot()
     {
-        var curBullet = Instantiate(bulletPrefab, bulletSpawnPos);
-        curBullet.GetComponent<Bullet>().InitializeBullet(true);
+        if (!_isCooldown)
+        {
+            var curBullet = Instantiate(bulletPrefab, bulletSpawnPos);
+            curBullet.GetComponent<Bullet>().InitializeBullet(true);
+            StartCoroutine(Cooldown());
+        }
+    }
+    private IEnumerator Cooldown()
+    {
+        _isCooldown = true;
+        yield return new WaitForSeconds(cooldown);
+        _isCooldown = false;    
     }
 }

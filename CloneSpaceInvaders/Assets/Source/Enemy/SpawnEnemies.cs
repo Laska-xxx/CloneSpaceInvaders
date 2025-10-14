@@ -1,33 +1,40 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class SpawnEnemies : MonoBehaviour
 {
-    [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private List<GameObject> enemyPrefabs = new();
     [SerializeField] private int width;
     [SerializeField] private int height;
     [SerializeField] private float distance;
-    [SerializeField] private EnemiesShootController shootController;
-    [SerializeField] private ListEnemy listEnemy;
+    private EnemiesShootController _shootController;
+    private ListEnemy _listEnemy;
+    private ScoreManager _scoreManager;
+    private int curEnemyPrefubNum;
 
-    private void Awake()
+    public void Initialize(EnemiesShootController enemiesShootController, ListEnemy listEnemy, ScoreManager scoreManager)
     {
+        _shootController = enemiesShootController;
+        _listEnemy = listEnemy;
+        _scoreManager = scoreManager;
         Spawn();
-        shootController.FindCanShootEnemies();
-        StartCoroutine(shootController.ShootEnemies());
     }
 
     private void Spawn()
     {
-        for (int i = 0; i < height; i++)
+        curEnemyPrefubNum = 0;
+        for (int i = 0; i < width; i++)
         {
-            for (int j = 0; j < width; j++)
+            for (int j = 0; j < height; j++)
             {
-                Vector2 pos = new Vector2(transform.position.x + (i * distance), transform.position.y - (j * distance));
-                var curEnemy = Instantiate(enemyPrefab, pos, Quaternion.identity, transform);
-                listEnemy.AddEnemy(curEnemy);
+                Vector2 pos = new Vector2(transform.position.x + (j * distance), transform.position.y - (i * distance));
+                var curEnemy = Instantiate(enemyPrefabs[curEnemyPrefubNum], pos, Quaternion.identity, transform);
+                curEnemy.GetComponent<EnemyHealth>().Initialize(_shootController, _listEnemy, _scoreManager);
+                _listEnemy.AddEnemy(curEnemy);
             }
+            curEnemyPrefubNum++;
+            if (curEnemyPrefubNum >= enemyPrefabs.Count)
+                curEnemyPrefubNum = 0;
         }
     }
 }

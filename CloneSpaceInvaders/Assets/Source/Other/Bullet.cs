@@ -15,8 +15,10 @@ public class Bullet : MonoBehaviour
 
     public void InitializeBullet(bool isPlayer)
     {
-        if (isPlayer) direction = 1;
-        else direction = -1;
+        if (isPlayer) 
+            direction = 1;
+        else 
+            direction = -1;
     }
 
     private void Update()

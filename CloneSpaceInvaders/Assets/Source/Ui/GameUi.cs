@@ -9,7 +9,12 @@ public class GameUi : MonoBehaviour
 
     public void DrowScore(int score)
     {
-        scoreText.text = score.ToString();
+        if (score < 10)
+            scoreText.text = "00" + score.ToString();
+        else if (score < 100)
+            scoreText.text = "0" + score.ToString();
+        else
+            scoreText.text = score.ToString();
     }
 
     public void DrowGetDamage(int health)

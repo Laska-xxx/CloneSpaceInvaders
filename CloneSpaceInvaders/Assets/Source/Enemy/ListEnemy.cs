@@ -3,8 +3,13 @@ using UnityEngine;
 
 public class ListEnemy : MonoBehaviour
 {
-    [SerializeField] private GameEndController gameEndController;
-   public List<GameObject> Enemies = new List<GameObject>();
+    public List<GameObject> Enemies = new List<GameObject>();
+    private GameEndController _gameEndController;
+
+    public void Initialize(GameEndController gameEndController)
+    {
+        _gameEndController = gameEndController;
+    }
 
     public void AddEnemy(GameObject enemy)
     {
@@ -16,7 +21,7 @@ public class ListEnemy : MonoBehaviour
         Enemies.Remove(enemy);
         if (Enemies.Count == 0)
         {
-            gameEndController.Win();
+            _gameEndController.Win();
         }
     }
 }
