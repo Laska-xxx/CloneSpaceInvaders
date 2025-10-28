@@ -7,6 +7,7 @@ public class SpawnEnemies : MonoBehaviour
     [SerializeField] private int width;
     [SerializeField] private int height;
     [SerializeField] private float distance;
+
     private EnemiesShootController _shootController;
     private ListEnemy _listEnemy;
     private ScoreManager _scoreManager;

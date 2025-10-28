@@ -17,6 +17,7 @@ public class Bootstrapper : MonoBehaviour
     private GameUi _gameUi;
     private GameEndController _gameEndController;
     private ScoreManager _scoreManager;
+    private RestartGame _restartGame;
 
     private InputController _inputController;
 
@@ -28,6 +29,7 @@ public class Bootstrapper : MonoBehaviour
         _gameUi = GetComponentInChildren<GameUi>();
         _gameEndController = GetComponentInChildren<GameEndController>();
         _scoreManager = GetComponentInChildren<ScoreManager>();
+        _restartGame = GetComponentInChildren<RestartGame>();
         _inputController = GetComponentInChildren<InputController>();
         InitializeUiSystem();
         InitializePlaerSystem();
@@ -57,6 +59,7 @@ public class Bootstrapper : MonoBehaviour
     private void InitializeUiSystem()
     {
         _scoreManager.Initialize(_gameUi);
-        _gameEndController.Initialize(_inputController, _scoreManager);
+        _gameEndController.Initialize(_scoreManager);
+        _restartGame.Initialize(_inputController);
     }
 }
